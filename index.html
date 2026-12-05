@@ -158,7 +158,7 @@
     <div class="sec-title">Plano del salón</div><div class="sec-orn">♡</div>
     <div class="sec-sub">Tocá una mesa para ver quiénes se sientan ahí</div>
     <div class="plan">
-      <svg id="svg" viewBox="0 0 420 490" role="img" aria-label="Plano de mesas del salón">
+      <svg id="svg" viewBox="0 0 600 410" role="img" aria-label="Plano de mesas del salón">
         <defs>
           <radialGradient id="floor" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#2d2840"/><stop offset="100%" stop-color="#1b1922"/>
@@ -166,22 +166,22 @@
         </defs>
         <!-- Entrada -->
         <g>
-          <rect x="150" y="6" width="120" height="34" fill="#15131b" stroke="#cfd3dc" stroke-width="1.5"/>
-          <text x="210" y="23" fill="#cfd3dc" font-family="Montserrat" font-weight="600" font-size="12" letter-spacing="3" text-anchor="middle" dominant-baseline="central">ENTRADA</text>
+          <rect x="220" y="4" width="140" height="36" fill="#15131b" stroke="#cfd3dc" stroke-width="1.5"/>
+          <text x="290" y="22" fill="#cfd3dc" font-family="Montserrat" font-weight="600" font-size="15" letter-spacing="3" text-anchor="middle" dominant-baseline="central">ENTRADA</text>
         </g>
         <!-- Pista -->
-        <ellipse cx="210" cy="278" rx="46" ry="92" fill="url(#floor)" stroke="#3a3647" stroke-dasharray="3 5"/>
-        <text x="210" y="272" fill="#a49eae" font-family="Allura" font-size="32" text-anchor="middle">Pista</text>
-        <text x="210" y="294" fill="#6f6a79" font-family="Montserrat" font-weight="600" font-size="10" letter-spacing="2" text-anchor="middle">DE BAILE</text>
+        <ellipse cx="290" cy="215" rx="60" ry="95" fill="url(#floor)" stroke="#3a3647" stroke-dasharray="3 5"/>
+        <text x="290" y="210" fill="#a49eae" font-family="Allura" font-size="42" text-anchor="middle">Pista</text>
+        <text x="290" y="236" fill="#6f6a79" font-family="Montserrat" font-weight="600" font-size="12" letter-spacing="2" text-anchor="middle">DE BAILE</text>
         <!-- Camino -->
         <path id="route" class="route" d=""/>
         <!-- Mesas -->
         <g id="tables"></g>
         <!-- Mesa principal -->
         <g class="tbl" id="tbl-P" data-id="P" tabindex="0" role="button" aria-label="Mesa principal">
-          <rect class="pulse-rect" x="137" y="447" width="146" height="40" fill="none"/>
-          <rect class="t-rect" x="145" y="452" width="130" height="30"/>
-          <text class="t-label" x="210" y="467" style="font-family:Montserrat;font-size:11px;letter-spacing:2px;font-weight:600">MESA PRINCIPAL</text>
+          <rect class="pulse-rect" x="197" y="362" width="186" height="44" fill="none"/>
+          <rect class="t-rect" x="205" y="367" width="170" height="34"/>
+          <text class="t-label" x="290" y="384" style="font-family:Montserrat;font-size:14px;letter-spacing:2px;font-weight:600">MESA PRINCIPAL</text>
         </g>
       </svg>
     </div>
@@ -220,15 +220,15 @@
    Mientras una mesa esté vacía [], se muestran nombres de ejemplo.
    ============================================================ */
 const MESAS = {
-  1:  ["Héctor", "Andrea", "Laura", "Damián", "Guada", "Seba", "Emma", "P. Martín"],
-  2:  ["Graciela", "Ariel", "Yanina", "Claudia", "Cristian", "Julieta", "Norma", "Orlando", "Rodrigo", "Chiqui"],
+  1:  ["Héctor", "Andrea", "Laura", "Damián", "Guada", "Seba", "Emma"],
+  2:  ["Graciela", "Ariel", "Yanina", "Claudia", "Cristian", "Julieta", "Norma", "Orlando", "Rodrigo"],
   3:  ["Harrisa", "Agus W.", "José V.", "Camila", "Bruno", "Angel", "Lucho", "Leti"],
   4:  ["Fabián", "Laura", "Gabriel", "Valentina", "Mariano", "Mari", "Elena", "Mateo", "Nelly"],
-  5:  ["Lucia C.", "Elian", "Mariana", "Agustín I.", "Maca", "Ramiro", "Pía", "Thomas"],
+  5:  ["Lucia C.", "Elian", "Mariana", "Agustín I.", "Maca", "Ramiro", "Pía", "Thomas", "Juancito"],
   6:  ["Francisco Ch", "Angeles", "Anita", "Agustín", "Sofia", "Pablo", "Yago", "Fran Arg", "Cami"],
   7:  ["José", "Valeria", "Emi", "Julio", "Luis", "Santi", "Mili", "Gabi"],
   8:  ["Kevin", "Rocio S.", "Lucas", "Carla", "Hugo", "Flor", "Gabi", "Agustina", "Rocio L.", "Leo"],
-  9:  ["Maxi", "Sol", "Martín", "Luci", "Nico", "Vicky", "Novio Vicky", "Agus A.", "Santi"],
+  9:  ["Maxi", "Sol", "Martín", "Luci", "Nico", "Vicky", "Novio Vicky", "Agus A.", "Santi", "P. Martín"],
   10: ["Analía", "Pareja Analía", "Marcos", "Juanma", "Vanesa", "Maxi", "Marta", "Duilio", "Ciro", "Emma"],
   11: ["Marina", "Adrian", "Ariel", "Dagma", "Nico", "Juampi", "Martina", "Emilia", "Carina", "Gianna"],
   12: ["Juan T.", "Majo", "Nahuel", "Jesica", "Marcos S.", "Daniel", "Flavia", "Camila", "Nico", "Maca"],
@@ -239,12 +239,11 @@ const USAR_EJEMPLOS = false; // poner en false cuando estén todos los invitados
 
 /* Posición de cada mesa en el plano (según el plano de M&G) */
 const POS = {
-  11:{x:46,y:76},  12:{x:374,y:76},
-  9:{x:110,y:150}, 10:{x:310,y:156},
-  7:{x:46,y:220},  8:{x:374,y:216},
-  5:{x:118,y:270}, 6:{x:304,y:284},
-  3:{x:46,y:342},  4:{x:374,y:346},
-  1:{x:108,y:408}, 2:{x:318,y:410},
+  9:{x:98,y:93},   11:{x:184,y:85},  8:{x:385,y:100},  12:{x:550,y:93},
+  7:{x:46,y:163},                                       10:{x:490,y:153},
+  5:{x:151,y:202},                    6:{x:405,y:215},
+  3:{x:55,y:262},                                       4:{x:488,y:269},
+  1:{x:142,y:326},                    2:{x:407,y:332},
 };
 const R = 30;
 
@@ -291,12 +290,12 @@ function highlight(id){
   const r = $("route");
   if (id==null){ r.classList.remove("show"); return; }
   let d;
-  if (id==="P"){ d = "M210,40 L210,444"; }
+  if (id==="P"){ d = "M290,42 L290,360"; }
   else {
     const {x,y} = POS[id];
-    const side = x < 210 ? 1 : -1;      // llegar por el lado del pasillo central
+    const side = x < 290 ? 1 : -1;      // llegar por el lado del pasillo central
     const ex = x + side*(R+12);
-    d = `M210,40 C210,${Math.max(60,y-40)} ${ex+side*40},${y} ${ex},${y}`;
+    d = y < 130 ? `M290,42 Q290,50 ${290-side*14},50 L${x},50 L${x},${y-R-12}` : `M290,42 C290,${Math.max(60,y-40)} ${ex+side*40},${y} ${ex},${y}`;
   }
   r.setAttribute("d", d);
   r.classList.remove("show"); void r.getBBox(); r.classList.add("show");
@@ -339,7 +338,7 @@ function choose(p){
   const generic = /^(pareja|esposa|esposo|novio|novia|baby|hijo|hija)\b/i.test(p.name);
   const first = p.name.split(" ")[0];
   const sideTxt = p.mesa==="P" ? "Al fondo del salón, frente a la pista"
-    : "A tu " + (POS[p.mesa].x<210 ? "derecha" : "izquierda") + " al entrar, mirando hacia la mesa principal";
+    : "A tu " + (POS[p.mesa].x<290 ? "derecha" : "izquierda") + " al entrar, mirando hacia la mesa principal";
   result.innerHTML = `
     <div class="hello">${generic ? "¡Hola!" : "¡Hola, "+esc(first)+"!"}</div><div class="side" style="font-style:normal;color:var(--silver,#cfd3dc)">Te esperamos en la</div>
     ${p.mesa==="P" ? `<div class="big p">MESA PRINCIPAL</div>`
